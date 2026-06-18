@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown</title>
+    
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Google+Sans:wght@700&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #240101; 
+            color: rgb(255, 255, 255);
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Menü oben rechts, um wieder zurückzukommen */
+        .container{
+            position: absolute;
+            right: 32px;
+            top: 16px;
+            font-size: 24px; 
+        }
+
+        .menu-link {
+            color: rgb(255, 255, 255);
+            text-decoration: none;
+            margin-left: 16px;
+        }
+
+        .menu-link:hover {
+            text-decoration: underline ;
+        }
+
+        /* Das große Timer-Zentrum */
+        .timer-box {
+            text-align: center;
+            background-color: #e13434;
+            padding: 50px 80px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(131, 62, 62, 0.7);
+        }
+
+        h1 {
+            font-family: 'Google Sans', sans-serif;
+            font-size: 36px;
+            color: rgb(211, 197, 197);
+            margin-bottom: 20px;
+        }
+
+        #countdown {
+            font-size: 48px;
+            font-weight: bold;
+            color: #9d062e; /* Goldene Zahlen */
+            text-shadow: 2px 2px 8px rgba(0,0,0, 0.5);
+        }
+
+        .button{
+            background-color: rgb(161, 16, 67);  
+            padding: 8px 25px;
+            border-radius: 8px; 
+            box-shadow: 5px 2px 15px rgba(67, 3, 3, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Menü-Leiste zum Navigieren -->
+    <div class="container"> 
+        <a class="menu-link" href="webseite.html">Home</a>
+        <a class="menu-link" href="time.html" style="text-decoration: none;">Time</a>
+        <a class="menu-link button" href="fertig.html">Fertig?</a>
+    </div>  
+
+    <!-- Hier sitzt der Timer exakt in der Mitte der neuen Seite -->
+    <div class="timer-box">
+        <h1>Du hast Zugriff in:</h1>
+        <div id="countdown">Lädt...</div>
+    </div>
+
+    <script>
+        // Setze hier das Wunschdatum fest
+        const eventZeit = new Date("June 22, 2026 06:29:99").getTime();
+
+        const updateTimer = setInterval(function() {
+            const jetzt = new Date().getTime();
+            const abstand = eventZeit - jetzt;
+
+            // Zeitberechnungen
+            const tage = Math.floor(abstand / (1000 * 60 * 60 * 24));
+            const stunden = Math.floor((abstand % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minuten = Math.floor((abstand % (1000 * 60 * 60)) / (1000 * 60));
+            const sekunden = Math.floor((abstand % (1000 * 60)) / 1000);
+
+            document.getElementById("countdown").innerHTML = 
+                tage + "t " + stunden + "std " + minuten + "min " + sekunden + "sek";
+
+            document.getElementById("countdown").innerHTML = 
+    tage + "t " + stunden + "std " + minuten + "min " + sekunden + "sek";
+
+// Wenn abgelaufen
+if (abstand < 0) {
+    clearInterval(updateTimer);
+    document.getElementById("countdown").innerHTML = "Das Event läuft!";
+    document.getElementById("countdown").style.color = "#00ff00";
+    
+    // HIER DIE WEITERLEITUNG EINBAUEN:
+    window.location.href = "code+benutzername.html"; 
+}
+}, 1000);
+</script>
+
+</body>
+</html>

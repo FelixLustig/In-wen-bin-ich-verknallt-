@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>code+benutzername</title>
+
+    <style>
+         body {
+            background-color: #240101; /* Edler, dunkler Hintergrund */
+            color: rgb(255, 255, 255);
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+         body {
+        margin: 0;
+         display: flex;
+        justify-content: center; /* Richtet den Text horizontal mittig aus */
+        align-items: center;     /* Richtet den Text vertikal mittig aus */
+     min-height: 100vh;       /* Nutzt die volle Höhe des Bildschirms */
+                }
+
+                .container{
+            position: absolute;
+            right: 32px;
+            top: 16px;
+            font-size: 24px; 
+        }
+
+        .menu-link{
+            color: white;
+            text-decoration: none;
+            margin-left: 16px;
+        }
+
+        .menu-link:hover{
+            text-decoration: underline;
+        }
+
+.headline {
+    color: rgb(188, 154, 154); 
+    font-size: 70px;  
+    text-align: center;      /* Zentriert den Text innerhalb seiner Box */
+    text-shadow: 8px 8px 3px rgba(0,0,0, 0.7);
+    font-family: 'Google Sans', sans-serif;
+}
+
+ .button{
+            background-color: rgb(161, 16, 67);  
+            padding: 8px 25px;
+            border-radius: 8px; 
+            box-shadow: 5px 2px 15px rgba(67, 3, 3, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+     <div class="container"> 
+        <a class="menu-link" href="webseite.html">Home</a>
+        <!-- Dieser Link öffnet jetzt die neue Timer-Seite -->
+        <a class="menu-link" href="time.html">Time</a>
+        <a class="menu-link button" href="fertig.html">Fertig?</a>
+    </div>  
+
+    <h1 class="headline">Code: Wer?
+        Benutzername: Leni
+    </h1>
+</body>
+</html>

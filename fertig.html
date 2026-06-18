@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Bereich</title>
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .login-box {
+            background-color: #2a2a2a;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            width: 300px;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 16px;
+            border-radius: 5px;
+            border: none;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            background-color: rgb(161, 16, 67);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: rgb(130, 10, 50);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-box">
+        <h2>Bereich freischalten</h2>
+        
+        <!-- Eingabefelder -->
+        <input type="text" id="benutzername" placeholder="Benutzername">
+        <input type="password" id="passwort" placeholder="Geheimer Code">
+        
+        <button onclick="checkLogin()">Einloggen</button>
+    </div>
+
+    <script>
+        function checkLogin() {
+            const user = document.getElementById("benutzername").value;
+            const pw = document.getElementById("passwort").value;
+
+            // HIER AKTUALISIERT: Deine neuen Wunsch-Daten
+            const richtigerUser = "Leni";
+            const richtigesPw = "Wer?";
+
+            if (user === richtigerUser && pw === richtigesPw) {
+                
+                // Leitet weiter zu deiner verknallt.html
+                window.location.href = "verknallt.html";
+                
+            } else {
+                alert("Falscher Benutzername oder Code! Versuche es noch einmal.");
+            }
+        }
+    </script>
+
+</body>
+</html>

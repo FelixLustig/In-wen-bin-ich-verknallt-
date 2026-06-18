@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mein Crush</title>
+    <style>
+        /* Behält deine Hintergrundfarbe bei und zentriert die Animation */
+        body {
+            background-color: rgb(35, 1, 8);
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+
+        .menu-link{
+            color: white;
+            text-decoration: none;
+            margin-left: 16px;
+        }
+
+        .menu-link:hover{
+            text-decoration: underline;
+        }
+
+        .container{
+            position: absolute;
+            right: 32px;
+            top: 16px;
+            font-size: 24px; 
+            z-index: 10;
+        }
+
+        .button { 
+            background-color: rgb(161, 16, 67);  
+            padding: 8px 25px;
+            border-radius: 8px; 
+            box-shadow: 5px 2px 15px rgba(67, 3, 3, 0.4);
+        }
+
+        /* --- ANIMATIONEN & TEXT-STYLES --- */
+
+        .love-animation-box {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 5;
+        }
+
+        /* "Ich liebe" blendet sich über 3 Sekunden ein */
+        .fade-text {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 32px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            opacity: 0;
+            animation: fadeInText 3s ease-in-out forwards;
+        }
+
+        @keyframes fadeInText {
+            to { opacity: 1; }
+        }
+
+        /* Der "Show name" Button Style */
+        .show-name-btn {
+            background-color: rgb(161, 16, 67);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            opacity: 0;
+            display: none; 
+            transition: transform 0.2s;
+        }
+
+        .show-name-btn:hover {
+            transform: scale(1.05);
+            background-color: rgb(190, 20, 80);
+        }
+
+        /* Blendet den Button nach 3 Sekunden weich ein */
+        .btn-appear {
+            display: inline-block;
+            animation: fadeInText 1s ease-in-out forwards;
+        }
+
+        /* NEU: Das Wort DICH als normaler Text mit deinem schönen Farbverlauf */
+        .dich-text {
+            font-size: 64px; /* Doppelt so groß wie "Ich liebe" (32px * 2) */
+            font-weight: bold;
+            letter-spacing: 4px;
+            margin-top: 15px; /* Setzt das Wort perfekt darunter */
+            display: none; /* Wird erst nach 5 Sekunden eingeblendet */
+            
+            /* Erzeugt den coolen Farbverlauf direkt auf dem Text */
+            background: linear-gradient(135deg, #a82fed 0%, #ff007f 50%, #e60000 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .dich-appear {
+            display: block;
+            animation: fadeInText 3s ease-in-out forwards;
+        }
+
+        /* --- SCHWEBENDE HERZ-EMOJIS --- */
+        .floating-heart {
+            position: absolute;
+            bottom: -50px;
+            font-size: 24px;
+            user-select: none;
+            pointer-events: none;
+            opacity: 0.7;
+            animation: schweben 10s linear infinite;
+        }
+
+        @keyframes schweben {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0.7;
+            }
+            50% {
+                transform: translateY(-50vh) translateX(30px) rotate(20deg);
+            }
+            100% {
+                transform: translateY(-105vh) translateX(-30px) rotate(-20deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dein Menü -->
+    <div class="container"> 
+        <a class="menu-link" href="webseite.html">Home</a>
+        <a class="menu-link" href="time.html">Time</a>
+        <a class="menu-link button" href="fertig.html">Fertig?</a>
+    </div>  
+
+    <!-- Das Animationszentrum -->
+    <div class="love-animation-box">
+        <div class="fade-text">Ich liebe</div>
+        
+        <!-- Der interaktive Button -->
+        <button id="actionBtn" class="show-name-btn" onclick="starteShow()">Show name & schalte 🔊 an</button>
+        
+        <!-- NEU: Das Wort DICH als sauberer, großer Text -->
+        <div id="dichFeld" class="dich-text">DICH</div>
+    </div>
+
+    <!-- Das unsichtbare Audio-Element -->
+    <audio id="hintergrundMusik" src="Ups!.mp3" loop></audio>
+
+    <script>
+        // Funktion für die schwebenden Herz-Emojis
+        function erstelleHerz() {
+            const herzen = ['❤️', '💖', '💘', '💝', '💕'];
+            const herz = document.createElement('div');
+            herz.classList.add('floating-heart');
+            
+            herz.innerText = herzen[Math.floor(Math.random() * herzen.length)];
+            herz.style.left = Math.random() * 100 + "vw";
+            herz.style.fontSize = Math.random() * 20 + 15 + "px";
+            herz.style.animationDuration = Math.random() * 5 + 7 + "s";
+            
+            document.body.appendChild(herz);
+            
+            setTimeout(() => {
+                herz.remove();
+            }, 12000);
+        }
+
+        // 1. Lass den Button genau nach 3 Sekunden erscheinen
+        setTimeout(function() {
+            const btn = document.getElementById("actionBtn");
+            btn.classList.add("btn-appear");
+        }, 3000);
+
+        // 2. Die Funktion beim Klick auf den Button
+        function starteShow() {
+            // Button verstecken
+            document.getElementById("actionBtn").style.display = "none";
+            
+            // A) Musik sofort starten
+            const audio = document.getElementById("hintergrundMusik");
+            audio.play().catch(function(error) {
+                console.log("Musik-Autoplay blockiert:", error);
+            });
+
+            // B) Herz-Animation sofort starten
+            setInterval(erstelleHerz, 250);
+
+            // C) 5 Sekunden (5000ms) warten, dann erst das Wort DICH einblenden
+            setTimeout(function() {
+                const dichText = document.getElementById("dichFeld");
+                dichText.classList.add("dich-appear");
+            }, 3500);
+        }
+    </script>
+
+</body>
+</html>
